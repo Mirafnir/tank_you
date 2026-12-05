@@ -19,6 +19,7 @@ signal game_over(loser_id: int)
 
 var turret_rotation: float
 var shooting_force: float = 0
+var max_shooting_force: float = 1000
 ## Turret angle relative to the hull, changed by the aim inputs.
 var aim_angle: float = 0.0
 ## Current hull angle, following the slope of the ground beneath the tank.
@@ -39,6 +40,7 @@ func _ready() -> void:
 	floor_constant_speed = true
 	$HealthBar.max_value = hitpoints
 	$HealthBar.value = hitpoints
+	$ChargeBar.value = 0
 
 
 func _physics_process(delta):
@@ -89,13 +91,20 @@ func update_tilt(delta: float) -> void:
 	$HurtBox.transform = tilt_transform * hurt_box_base
 
 func shoot_loop(delta: float) -> void:
-	if (Input.is_action_pressed("p" + str(player_id) + "_shoot")):
+	if (Input.is_action_pressed("p" + str(player_id) + "_shoot")) && shooting_force < max_shooting_force:
 		shooting_force = shooting_force + delta * 2000
+		$ChargeBar.set_value(100 * shooting_force / max_shooting_force)
+	elif shooting_force > max_shooting_force:
+		#spawnBullet in face
+		spawnBullet("face")
+		shooting_force = 0
+		$ChargeBar.set_value(0)
 	elif (shooting_force > 0):
 		spawnBullet()
 		shooting_force = 0
+		$ChargeBar.set_value(0)
 
-func spawnBullet() -> void:
+func spawnBullet(place: String = "") -> void:
 	var bullet = preload("res://scenes/entities/projectiles/catBullet.tscn").instantiate()
 	owner.add_child(bullet)
 	var pos = position + $Turret.position
@@ -109,8 +118,10 @@ func spawnBullet() -> void:
 	print(direction)
 	print(shooting_force)
 	bullet.position = pos
-	bullet.apply_central_impulse(direction * shooting_force)
-
+	if place != "face":
+		bullet.apply_central_impulse(direction * shooting_force)
+	else:
+		bullet.position = position
 
 func take_dmg(dmg: int):
 	hitpoints -= dmg

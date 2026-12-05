@@ -24,6 +24,18 @@ position = Vector2(-3.453127, -2.2436736)
 scale = Vector2(1.484375, 1.0974703)
 polygon = PackedVector2Array(-3.0631568, 22.090506, 7.7157907, 22.090506, 24.557898, 6.600337, 12.431581, -4.3339005, 9.736844, -16.179323, -3.736841, -17.09051, -7.1052628, -5.2450867, -20.578947, 7.5115232)
 
+[node name="ChargeBar" type="TextureProgressBar" parent="." unique_id=223747462]
+offset_left = -40.0
+offset_top = -60.0
+offset_right = 40.0
+offset_bottom = -52.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = ExtResource("4_nh4ur")
+texture_progress = ExtResource("4_nh4ur")
+tint_under = Color(0.017732373, 0.017732397, 0.01773239, 1)
+tint_progress = Color(0.5839515, 0.15633959, 0.0430813, 1)
+
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1829457394]
 offset_left = -40.0
 offset_top = -40.0
