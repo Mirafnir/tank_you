@@ -7,6 +7,7 @@
 [node name="Map" type="Node2D" unique_id=108923987]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1247964851]
+position = Vector2(-314, 8)
 texture = ExtResource("1_ce1uw")
 centered = false
 
