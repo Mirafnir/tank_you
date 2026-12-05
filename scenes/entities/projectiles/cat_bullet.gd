@@ -29,4 +29,5 @@ func _physics_process(delta):
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	print("send dmg")
-	area.owner.take_dmg(damage)
+	if area.owner.name.begins_with("Player"):
+		area.owner.take_dmg(damage)
