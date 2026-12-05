@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://du6wmesfm17w6"]
+
+[ext_resource type="PackedScene" uid="uid://dfgy1050vb8ga" path="res://scenes/main/map.tscn" id="1_sdya7"]
+
+[node name="GameScene" type="Node2D" unique_id=553834779]
+
+[node name="Map" parent="." unique_id=108923987 instance=ExtResource("1_sdya7")]
