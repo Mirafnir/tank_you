@@ -13,13 +13,6 @@ var cloud_time := 0.0
 @onready var clouds: Parallax2D = $Clouds
 
 
-func _ready() -> void:
-	$Player1.player_id = 1
-	$Player2.player_id = 2
-	$Player1/Body.flip_h = true
-	$Player1/Turret.flip_h = true
-
-
 func _process(delta: float) -> void:
 	var players_center := (player_one.position.x + player_two.position.x) * 0.5
 	var camera_offset := (players_center - ARENA_CENTER_X) * 0.2
