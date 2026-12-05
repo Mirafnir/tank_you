@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://6tpgc6v3ql7"]
 
 [ext_resource type="Script" uid="uid://bxg88vu04tc7p" path="res://scenes/main/main_menu.gd" id="1_sd5it"]
+[ext_resource type="Texture2D" uid="uid://d0obd8impum6k" path="res://assets/sprites/backgrounds/title_screen.png" id="2_5vafy"]
 
 [node name="MainMenu" type="Control" unique_id=378551907]
 layout_mode = 3
@@ -29,6 +30,8 @@ custom_minimum_size = Vector2(0, 120)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0.41960785, 0.69803923)
+theme_override_font_sizes/font_size = 50
 text = "New Game"
 
 [node name="Settings" type="TextureButton" parent="VBoxContainer" unique_id=1145774654]
@@ -40,6 +43,8 @@ size_flags_horizontal = 4
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_colors/font_shadow_color = Color(0, 0.03529412, 0.28235295, 0.76862746)
+theme_override_font_sizes/font_size = 32
 text = "Settings"
 
 [node name="Exit" type="TextureButton" parent="VBoxContainer" unique_id=843627928]
@@ -51,7 +56,15 @@ size_flags_horizontal = 4
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0.25882354, 0.8156863)
+theme_override_font_sizes/font_size = 32
 text = "Exit"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=635533008]
+z_index = -1
+position = Vector2(745.75, 397.5)
+scale = Vector2(0.8634246, 0.8700873)
+texture = ExtResource("2_5vafy")
 
 [connection signal="pressed" from="VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
