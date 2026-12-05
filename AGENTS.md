@@ -20,7 +20,7 @@ The repository is still an empty scaffold. There is no gameplay code, scene or t
 
 ## Commands
 
-The Godot binary is not on `PATH` on this machine. With a Godot 4.7 binary available as `godot`:
+With a Godot 4.7 binary available as `godot`:
 
 - Open the editor: `godot --editor --path .`
 - Run the game: `godot --path .`
