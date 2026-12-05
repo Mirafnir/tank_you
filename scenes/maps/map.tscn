@@ -1,16 +1,21 @@
 [gd_scene format=3 uid="uid://dfgy1050vb8ga"]
 
-[ext_resource type="Texture2D" uid="uid://bvuoxm1uo8ebg" path="res://assets/environment/textures/Untitled.png" id="1_fwjtt"]
+[ext_resource type="Script" uid="uid://ca0lejk3vhi0q" path="res://scenes/maps/map.gd" id="1_1gdup"]
+[ext_resource type="Texture2D" uid="uid://npdeacyrjg2r" path="res://assets/sprites/backgrounds/clouds.png" id="1_ce1uw"]
 [ext_resource type="PackedScene" uid="uid://drtqcqdngb130" path="res://scenes/main/terrain.tscn" id="2_ry644"]
 [ext_resource type="PackedScene" uid="uid://bfp4w3fybi0s7" path="res://scenes/entities/player/player.tscn" id="3_ce1uw"]
 
 [node name="Map" type="Node2D" unique_id=108923987]
+script = ExtResource("1_1gdup")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1247964851]
-texture = ExtResource("1_fwjtt")
+texture = ExtResource("1_ce1uw")
 centered = false
 
 [node name="Terrain" parent="." unique_id=433498437 instance=ExtResource("2_ry644")]
 
-[node name="Player" parent="." unique_id=1184032579 instance=ExtResource("3_ce1uw")]
-position = Vector2(133, 452)
+[node name="Player1" parent="." unique_id=1184032579 instance=ExtResource("3_ce1uw")]
+position = Vector2(86, 131)
+
+[node name="Player2" parent="." unique_id=2112292825 instance=ExtResource("3_ce1uw")]
+position = Vector2(1346, 136)

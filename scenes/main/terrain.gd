@@ -4,7 +4,7 @@ const geoData = preload("res://scripts/data/baerschwil_to_laufen.gd")
 
 func _ready() -> void:
 	$Polygon2D.polygon = createMap()
-	$Area2D/CollisionPolygon2D.polygon = $Polygon2D.polygon
+	$StaticBody2D/CollisionPolygon2D.polygon = $Polygon2D.polygon
 
 func createMap() -> PackedVector2Array:
 	var data: Array = geoData.new().getReliefFromBaerschwilToLaufen()
