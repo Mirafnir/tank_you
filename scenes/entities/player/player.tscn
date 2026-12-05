@@ -9,12 +9,9 @@ collision_layer = 2
 collision_mask = 7
 script = ExtResource("1_58kc7")
 
-[node name="TurretOrigin" type="Node2D" parent="." unique_id=328190585]
-position = Vector2(0, -12)
-
-[node name="Turret" type="Sprite2D" parent="TurretOrigin" unique_id=1774363753]
+[node name="Turret" type="Sprite2D" parent="." unique_id=1774363753]
 texture_filter = 1
-position = Vector2(8, 7)
+position = Vector2(0, -18)
 texture = ExtResource("1_635qg")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=51458480]

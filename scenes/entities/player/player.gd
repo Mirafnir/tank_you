@@ -16,7 +16,7 @@ func movement_loop(delta: float) -> void:
 	move_direction.x = speed * (int(Input.is_action_pressed("p" + str(player_id) + "_move_right")) - int(Input.is_action_pressed("p" + str(player_id) + "_move_left")))
 	turret_rotation = turret_speed * (int(Input.is_action_pressed("p" + str(player_id) + "_aim_right")) - int(Input.is_action_pressed("p" + str(player_id) + "_aim_left")))
 	move_direction.y += get_gravity().y * delta
-	$TurretOrigin.rotate(turret_rotation)
+	$Turret.rotate(turret_rotation)
 	if move_direction.x > 0:
 		$Body.flip_h = true
 	elif move_direction.x < 0:
