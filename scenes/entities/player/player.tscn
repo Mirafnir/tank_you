@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://21a8m5ecrv6u" path="res://scenes/entities/player/player.gd" id="1_58kc7"]
 [ext_resource type="Texture2D" uid="uid://rfvj488fs2v0" path="res://assets/sprites/player/Panzer_nur_Turm_01_75x75.png" id="1_635qg"]
 [ext_resource type="Texture2D" uid="uid://csncxn4073251" path="res://assets/sprites/player/Panzer_ohne_Turm_01_75x75.png" id="2_58kc7"]
+[ext_resource type="Texture2D" uid="uid://bvy22qmdv1t5o" path="res://assets/ui/elements/health_bar.png" id="4_nh4ur"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1184032579]
 collision_layer = 2
@@ -22,3 +23,15 @@ texture = ExtResource("2_58kc7")
 position = Vector2(-3.453127, -2.2436736)
 scale = Vector2(1.484375, 1.0974703)
 polygon = PackedVector2Array(-3.0631568, 22.090506, 7.7157907, 22.090506, 24.557898, 6.600337, 12.431581, -4.3339005, 9.736844, -16.179323, -3.736841, -17.09051, -7.1052628, -5.2450867, -20.578947, 7.5115232)
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1829457394]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = -32.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = ExtResource("4_nh4ur")
+texture_progress = ExtResource("4_nh4ur")
+tint_under = Color(0.017732373, 0.017732397, 0.01773239, 1)
+tint_progress = Color(0.031753697, 0.4031641, 1.347661e-06, 1)

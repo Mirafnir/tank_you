@@ -2,6 +2,15 @@
 
 [ext_resource type="Script" uid="uid://c21uuljogjjl" path="res://scenes/main/terrain.gd" id="1_ps1lv"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ctwub"]
+size = Vector2(97, 847)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ps1lv"]
+size = Vector2(97, 847)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wn1r1"]
+size = Vector2(1976, 450.5)
+
 [node name="Terrain" type="Node2D" unique_id=433498437]
 script = ExtResource("1_ps1lv")
 
@@ -15,3 +24,24 @@ collision_mask = 6
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=202417373]
 polygon = PackedVector2Array(0, 0, 1, 1, -1, -1, 1, -1)
+
+[node name="WallLeft" type="StaticBody2D" parent="." unique_id=383139652]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft" unique_id=1703973196]
+position = Vector2(-48.5, 413.5)
+shape = SubResource("RectangleShape2D_ctwub")
+
+[node name="WallRight" type="StaticBody2D" parent="." unique_id=21035306]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight" unique_id=1577298882]
+position = Vector2(1546, 377)
+shape = SubResource("RectangleShape2D_ps1lv")
+
+[node name="Bedrock" type="StaticBody2D" parent="." unique_id=263091903]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bedrock" unique_id=1490463466]
+position = Vector2(725, 1010.25)
+shape = SubResource("RectangleShape2D_wn1r1")

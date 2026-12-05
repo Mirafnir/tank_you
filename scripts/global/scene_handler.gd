@@ -27,6 +27,7 @@ func new_game(origin: String) -> void:
 		await get_tree().process_frame
 	var game_scene: Node2D = game_scene_packed.instantiate()
 	add_child(game_scene)
+	game_scene.goto_main_menu.connect(load_main_menu)
 
 
 func settings_open(_origin: String) -> void:
