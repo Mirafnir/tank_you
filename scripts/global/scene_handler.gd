@@ -16,7 +16,7 @@ func load_main_menu(origin: String) -> void:
 	main_menu.new_game_pressed.connect(new_game)
 	main_menu.settings_pressed.connect(settings_open)
 	#main_menu.about_pressed.connect(about_open)
-	#main_menu.exit_pressed.connect(exit_game)
+	main_menu.exit_pressed.connect(exit_game)
 	add_child(main_menu)
 
 func new_game(origin: String) -> void:
