@@ -21,3 +21,5 @@ polygon = PackedVector2Array(14, 7, 14, -1, 10, -9, 2.8571167, -9, 0, -12, -3, -
 
 [node name="ExplosionRadius" type="CollisionPolygon2D" parent="Area2D" unique_id=1837004226]
 polygon = PackedVector2Array(18, 37, 46, 14, 45, -31, 5, -49, -40, -38, -48, 1, -30, 36)
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_hit_box_area_entered"]

@@ -5,7 +5,7 @@ var player_id: int
 @export var turret_speed: float = 0.05
 @export var attack_damage: int = 60
 @export var hitpoints: int = 250
-@export  var max_climbing_angle: float = 3*PI
+@export var max_climbing_angle: float = 3*PI
 @export var jump_force: int = 500
 
 signal game_over(loser_id: int)
@@ -17,7 +17,6 @@ var shooting_force: float = 0
 func _ready() -> void:
 	$HealthBar.max_value = hitpoints
 	$HealthBar.value = hitpoints
-	#$HealthBar.set_as_top_level(true)
 
 
 func _physics_process(delta):

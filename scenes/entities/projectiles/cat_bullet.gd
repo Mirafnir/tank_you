@@ -1,5 +1,6 @@
 extends RigidBody2D
 
+@export var damage: int = 20
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,4 +25,8 @@ func _physics_process(delta):
 		map.polygon = result[0]
 		terrain.get_node("StaticBody2D/CollisionPolygon2D").polygon = map.polygon
 		queue_free()
-	
+
+
+func _on_hit_box_area_entered(area: Area2D) -> void:
+	print("send dmg")
+	area.owner.take_dmg(damage)
