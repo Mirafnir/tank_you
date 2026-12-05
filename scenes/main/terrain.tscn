@@ -6,8 +6,9 @@
 script = ExtResource("1_ps1lv")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1077573037]
-color = Color(0.169649, 0.46977675, 5.8719515e-06, 1)
+color = Color(0.49323046, 0.49432844, 0.49732715, 1)
 polygon = PackedVector2Array(0, 500, 1500, 500, 1500, 800, 0, 800)
+uv = PackedVector2Array(0, 500, 1500, 500, 1500, 800, 0, 800)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1780829532]
 collision_mask = 6
