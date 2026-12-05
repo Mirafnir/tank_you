@@ -17,7 +17,6 @@ func _physics_process(delta):
 		var terrain = get_parent().get_node("Terrain")
 		var map = terrain.get_node("Polygon2D")
 		var radius = $Area2D/ExplosionRadius
-		#$Area2D/ExplosionRadius.disabled = false
 		var radiusPolygon = radius.global_transform * radius.polygon
 		print(radiusPolygon)
 		var result = Geometry2D.clip_polygons(map.polygon, radiusPolygon)

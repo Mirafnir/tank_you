@@ -62,7 +62,7 @@ func spawnBullet() -> void:
 	var bullet = preload("res://scenes/entities/projectiles/catBullet.tscn").instantiate()
 	owner.add_child(bullet)
 	var pos = position + $Turret.position
-	var offset = 50
+	var offset = 80
 	var angle = $Turret.rotation
 	var flip = 1
 	if ($Body.flip_h):
