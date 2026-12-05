@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bvuoxm1uo8ebg" path="res://assets/environment/textures/Untitled.png" id="1_fwjtt"]
 [ext_resource type="PackedScene" uid="uid://drtqcqdngb130" path="res://scenes/main/terrain.tscn" id="2_ry644"]
+[ext_resource type="PackedScene" uid="uid://bfp4w3fybi0s7" path="res://scenes/entities/player/player.tscn" id="3_ce1uw"]
 
 [node name="Map" type="Node2D" unique_id=108923987]
 
@@ -10,3 +11,6 @@ texture = ExtResource("1_fwjtt")
 centered = false
 
 [node name="Terrain" parent="." unique_id=433498437 instance=ExtResource("2_ry644")]
+
+[node name="Player" parent="." unique_id=1184032579 instance=ExtResource("3_ce1uw")]
+position = Vector2(133, 452)

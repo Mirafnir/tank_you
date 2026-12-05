@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bfp4w3fybi0s7"]
+
+[ext_resource type="Texture2D" uid="uid://rfvj488fs2v0" path="res://assets/sprites/player/Panzer_nur_Turm_01_75x75.png" id="1_635qg"]
+[ext_resource type="Texture2D" uid="uid://csncxn4073251" path="res://assets/sprites/player/Panzer_ohne_Turm_01_75x75.png" id="2_58kc7"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1184032579]
+collision_layer = 2
+collision_mask = 7
+
+[node name="TurretOrigin" type="Node2D" parent="." unique_id=328190585]
+position = Vector2(-8, -12)
+
+[node name="Turret" type="Sprite2D" parent="TurretOrigin" unique_id=1774363753]
+texture_filter = 1
+texture = ExtResource("1_635qg")
+offset = Vector2(8, 12)
+
+[node name="Body" type="Sprite2D" parent="." unique_id=51458480]
+texture_filter = 1
+texture = ExtResource("2_58kc7")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=992074508]
+position = Vector2(-3.453127, -2.2436736)
+scale = Vector2(1.484375, 1.0974703)
+polygon = PackedVector2Array(-21.252632, 22.090506, 25.905266, 22.090506, 27.252634, 14.801015, 26.578949, 7.5115232, 9.736844, -7.067459, 3.0000014, -17.09051, -10.473683, -15.268137, -11.821053, -5.2450867, -21.926315, 4.7779636)
+disabled = true
