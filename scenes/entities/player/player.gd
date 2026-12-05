@@ -13,7 +13,7 @@ var player_id: int
 @export var floor_snap: float = 32.0
 @export var jump_force: int = 500
 ## How quickly the hull follows the ground's slope; higher is snappier.
-@export var tilt_speed: float = 10.0
+@export var tilt_speed: float = 20.0
 
 signal game_over(loser_id: int)
 
