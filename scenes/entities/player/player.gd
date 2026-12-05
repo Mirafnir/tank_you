@@ -1,0 +1,25 @@
+extends CharacterBody2D
+
+var player_id: int
+@export var speed: int = 400
+@export var turret_speed: float = 0.05
+@export var attack_damage: int = 60
+@export var hitpoints: int = 250
+
+var move_direction: Vector2 = Vector2(0,0)
+var turret_rotation: float
+
+func _physics_process(delta):
+	movement_loop(delta)
+
+func movement_loop(delta: float) -> void:
+	move_direction.x = speed * (int(Input.is_action_pressed("p" + str(player_id) + "_move_right")) - int(Input.is_action_pressed("p" + str(player_id) + "_move_left")))
+	turret_rotation = turret_speed * (int(Input.is_action_pressed("p" + str(player_id) + "_aim_right")) - int(Input.is_action_pressed("p" + str(player_id) + "_aim_left")))
+	move_direction.y += get_gravity().y * delta
+	$TurretOrigin.rotate(turret_rotation)
+	if move_direction.x > 0:
+		$Body.flip_h = true
+	elif move_direction.x < 0:
+		$Body.flip_h = false
+	set_velocity(move_direction)
+	move_and_slide()
