@@ -14,11 +14,14 @@ func _process(delta: float) -> void:
 	
 func _physics_process(delta):
 	if (get_colliding_bodies().size() > 0):
-		var map = get_parent().get_node("Terrain/Polygon2D")
-		var radius = $Area2D/ExplosionRadius.polygon
-		$Area2D/ExplosionRadius.disabled = false
-		var result = Geometry2D.clip_polygons(radius, map.polygon)
-		print(result)
+		var terrain = get_parent().get_node("Terrain")
+		var map = terrain.get_node("Polygon2D")
+		var radius = $Area2D/ExplosionRadius
+		#$Area2D/ExplosionRadius.disabled = false
+		var radiusPolygon = radius.global_transform * radius.polygon
+		print(radiusPolygon)
+		var result = Geometry2D.clip_polygons(map.polygon, radiusPolygon)
 		map.polygon = result[0]
+		terrain.get_node("StaticBody2D/CollisionPolygon2D").polygon = map.polygon
 		queue_free()
 	
