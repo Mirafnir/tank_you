@@ -1,3 +1,35 @@
-# Godot 4+ specific ignores
+# Godot editor cache, import data and export credentials
 .godot/
-/android/
+
+# Export output
+/build/
+/export/
+*.pck
+*.zip
+*.exe
+*.x86_64
+*.dmg
+
+# Crash and log files written by the engine
+*.log
+mono_crash.*.json
+
+# Temporary files left by the editor on interrupted saves
+*.tmp
+*.TMP
+
+# OS files
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor and IDE settings
+.vscode/
+.idea/
+*.swp
+*~
+
+# Personal Claude Code settings
+.claude/settings.local.json
