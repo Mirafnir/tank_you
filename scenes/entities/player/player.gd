@@ -34,7 +34,6 @@ func _ready() -> void:
 	floor_constant_speed = true
 	$HealthBar.max_value = hitpoints
 	$HealthBar.value = hitpoints
-	#$HealthBar.set_as_top_level(true)
 
 
 func _physics_process(delta):
@@ -90,7 +89,7 @@ func spawnBullet() -> void:
 	var bullet = preload("res://scenes/entities/projectiles/catBullet.tscn").instantiate()
 	owner.add_child(bullet)
 	var pos = position + $Turret.position
-	var offset = 50
+	var offset = 80
 	var angle = $Turret.rotation
 	var flip = 1
 	if ($Body.flip_h):
