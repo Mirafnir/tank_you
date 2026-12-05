@@ -34,18 +34,17 @@ func movement_loop(delta: float) -> void:
 	elif move_direction.x < 0:
 		$Body.flip_h = false
 	
-	if get_slide_collision_count() == 0:
-		move_direction.y += get_gravity().y * delta
-	else:
+	if get_slide_collision_count() != 0:
 		move_direction.y = 0
 		for i in get_slide_collision_count():
 			var touched = get_slide_collision(i)
 			if abs(touched.get_angle()) < max_climbing_angle && move_direction.x != 0.0:
 				move_direction.y = -1
-				#print(touched.get_angle())
+	
 	if is_on_floor() && Input.is_action_just_pressed("p" + str(player_id) + "_jump"):
 		move_direction.y -= jump_force
-	move_direction.y += get_gravity().y * delta
+	if not is_on_floor():
+		move_direction.y += get_gravity().y * delta
 	set_velocity(move_direction)
 	#print(velocity)
 	move_and_slide()

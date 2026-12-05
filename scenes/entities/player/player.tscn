@@ -7,7 +7,7 @@
 
 [node name="Player" type="CharacterBody2D" unique_id=1184032579]
 collision_layer = 2
-collision_mask = 7
+collision_mask = 3
 script = ExtResource("1_58kc7")
 
 [node name="Turret" type="Sprite2D" parent="." unique_id=1774363753]
@@ -37,6 +37,8 @@ tint_under = Color(0.017732373, 0.017732397, 0.01773239, 1)
 tint_progress = Color(0.031753697, 0.4031641, 1.347661e-06, 1)
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=2032513997]
+collision_layer = 2
+collision_mask = 8
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HurtBox" unique_id=1781213590]
 polygon = PackedVector2Array(-9, -22, -11, -10, -33, 1, -35, 19, -29, 22, 32, 23, 37, 18, 36, 7, 14, -9, 11, -22)

@@ -99,6 +99,7 @@ regenerate_map={
 2d_physics/layer_1="Map"
 2d_physics/layer_2="Player"
 2d_physics/layer_3="Bullets"
+2d_physics/layer_4="Explosions"
 
 [physics]
 
