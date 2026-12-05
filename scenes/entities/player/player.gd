@@ -5,6 +5,8 @@ var player_id: int
 @export var turret_speed: float = 0.05
 @export var attack_damage: int = 60
 @export var hitpoints: int = 250
+@export  var max_climbing_angle: float = 3*PI
+@export var jump_force: int = 500
 
 var move_direction: Vector2 = Vector2(0,0)
 var turret_rotation: float
@@ -15,11 +17,26 @@ func _physics_process(delta):
 func movement_loop(delta: float) -> void:
 	move_direction.x = speed * (int(Input.is_action_pressed("p" + str(player_id) + "_move_right")) - int(Input.is_action_pressed("p" + str(player_id) + "_move_left")))
 	turret_rotation = turret_speed * (int(Input.is_action_pressed("p" + str(player_id) + "_aim_right")) - int(Input.is_action_pressed("p" + str(player_id) + "_aim_left")))
-	move_direction.y += get_gravity().y * delta
+	
 	$Turret.rotate(turret_rotation)
+	
 	if move_direction.x > 0:
 		$Body.flip_h = true
 	elif move_direction.x < 0:
 		$Body.flip_h = false
+	
+	if get_slide_collision_count() == 0:
+		move_direction.y += get_gravity().y * delta
+	else:
+		move_direction.y = 0
+		for i in get_slide_collision_count():
+			var touched = get_slide_collision(i)
+			if abs(touched.get_angle()) < max_climbing_angle && move_direction.x != 0.0:
+				move_direction.y = -1
+				print(touched.get_angle())
+	if is_on_floor() && Input.is_action_just_pressed("p" + str(player_id) + "_jump"):
+		move_direction.y -= jump_force
+	move_direction.y += get_gravity().y * delta
 	set_velocity(move_direction)
+	print(velocity)
 	move_and_slide()

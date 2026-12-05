@@ -9,7 +9,7 @@
 [node name="Map" type="Node2D" unique_id=108923987]
 script = ExtResource("1_1gdup")
 
-[node name="Clouds" type="Parallax2D" parent="."]
+[node name="Clouds" type="Parallax2D" parent="." unique_id=763123453]
 z_index = -2
 scroll_scale = Vector2(0.15, 0.15)
 
@@ -18,16 +18,16 @@ position = Vector2(750, 400)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("1_ce1uw")
 
-[node name="Landscape" type="Parallax2D" parent="."]
+[node name="Landscape" type="Parallax2D" parent="." unique_id=1159369805]
 z_index = -1
 scroll_scale = Vector2(0.55, 0.55)
 
-[node name="Sprite2D" type="Sprite2D" parent="Landscape"]
+[node name="Sprite2D" type="Sprite2D" parent="Landscape" unique_id=385302866]
 position = Vector2(750, 400)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("2_landscape")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=412143115]
 position = Vector2(750, 400)
 position_smoothing_enabled = true
 
