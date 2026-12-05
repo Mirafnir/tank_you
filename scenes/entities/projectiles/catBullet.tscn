@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://q5sbuu4a4es1"]
+
+[ext_resource type="Script" uid="uid://dbk1wvy2v0of3" path="res://scenes/entities/projectiles/cat_bullet.gd" id="1_krhtl"]
+[ext_resource type="Texture2D" uid="uid://ch0n6xph3cwd7" path="res://assets/sprites/ammunition/ammo_test.png" id="2_elqty"]
+
+[node name="CatBullet" type="RigidBody2D" unique_id=1442862818]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_krhtl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2074890047]
+position = Vector2(-0.49999905, -9.536743e-07)
+scale = Vector2(0.24285711, 0.2)
+texture = ExtResource("2_elqty")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1442641883]
+polygon = PackedVector2Array(9, 7, 8, -7, -9, -7, -9, 7)
