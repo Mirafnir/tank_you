@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://q5sbuu4a4es1"]
 
 [ext_resource type="Script" uid="uid://dbk1wvy2v0of3" path="res://scenes/entities/projectiles/cat_bullet.gd" id="1_krhtl"]
-[ext_resource type="Texture2D" uid="uid://ch0n6xph3cwd7" path="res://assets/sprites/ammunition/ammo_test.png" id="2_elqty"]
+[ext_resource type="Texture2D" uid="uid://br7hls2rqt7jo" path="res://assets/sprites/ammunition/ammo_cat_laser.png" id="2_krhtl"]
 
 [node name="CatBullet" type="RigidBody2D" unique_id=1442862818]
 collision_layer = 4
@@ -9,9 +9,15 @@ collision_mask = 3
 script = ExtResource("1_krhtl")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2074890047]
-position = Vector2(-0.49999905, -9.536743e-07)
-scale = Vector2(0.24285711, 0.2)
-texture = ExtResource("2_elqty")
+texture_filter = 1
+position = Vector2(0.25000036, 9.536743e-07)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("2_krhtl")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1442641883]
-polygon = PackedVector2Array(9, 7, 8, -7, -9, -7, -9, 7)
+polygon = PackedVector2Array(14, 7, 14, -1, 10, -9, 2.8571167, -9, 0, -12, -3, -9, -14, -9, -13, 10, 1, 11)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=257276177]
+
+[node name="ExplosionRadius" type="CollisionPolygon2D" parent="Area2D" unique_id=1837004226]
+polygon = PackedVector2Array(7, 31, 39, 14, 41, -23, 4, -38, -36, -36, -44, 18, -24, 36)
