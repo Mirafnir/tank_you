@@ -10,8 +10,8 @@ color = Color(0.49323046, 0.49432844, 0.49732715, 1)
 polygon = PackedVector2Array(0, 500, 1500, 500, 1500, 800, 0, 800)
 uv = PackedVector2Array(0, 500, 1500, 500, 1500, 800, 0, 800)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1780829532]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1649474515]
 collision_mask = 6
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=202417373]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=202417373]
 polygon = PackedVector2Array(0, 0, 1, 1, -1, -1, 1, -1)
