@@ -25,9 +25,14 @@ var aim_angle: float = 0.0
 var tilt: float = 0.0
 ## Turret position on an untilted hull.
 var turret_mount: Vector2
+## Transforms of the collision shape and hurt box on an untilted hull.
+var collision_base: Transform2D
+var hurt_box_base: Transform2D
 
 func _ready() -> void:
 	turret_mount = $Turret.position
+	collision_base = $CollisionPolygon2D.transform
+	hurt_box_base = $HurtBox.transform
 	floor_max_angle = deg_to_rad(max_climbing_angle)
 	floor_snap_length = floor_snap
 	# Drive up slopes at full speed instead of slowing down with steepness.
@@ -62,9 +67,10 @@ func movement_loop(delta: float) -> void:
 	update_tilt(delta)
 
 
-## Tilts the hull and turret sprites to match the ground the tank rests on.
-## The collision shape and health bar stay upright. In the air the hull keeps
-## its last tilt.
+## Tilts the hull, turret, collision shape and hurt box to match the ground the
+## tank rests on, so the flat bottom of the collision shape lies on the slope.
+## All of them pivot around the body's origin. The health bar stays upright.
+## In the air the hull keeps its last tilt.
 func update_tilt(delta: float) -> void:
 	var ground_normal := Vector2.ZERO
 	for i in get_slide_collision_count():
@@ -77,6 +83,9 @@ func update_tilt(delta: float) -> void:
 	$Body.rotation = tilt
 	$Turret.position = turret_mount.rotated(tilt)
 	$Turret.rotation = tilt + aim_angle
+	var tilt_transform := Transform2D(tilt, Vector2.ZERO)
+	$CollisionPolygon2D.transform = tilt_transform * collision_base
+	$HurtBox.transform = tilt_transform * hurt_box_base
 
 func shoot_loop(delta: float) -> void:
 	if (Input.is_action_pressed("p" + str(player_id) + "_shoot")):
