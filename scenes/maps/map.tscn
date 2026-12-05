@@ -15,7 +15,7 @@ centered = false
 [node name="Terrain" parent="." unique_id=433498437 instance=ExtResource("2_ry644")]
 
 [node name="Player1" parent="." unique_id=1184032579 instance=ExtResource("3_ce1uw")]
-position = Vector2(78, 470)
+position = Vector2(86, 131)
 
 [node name="Player2" parent="." unique_id=2112292825 instance=ExtResource("3_ce1uw")]
-position = Vector2(1356, 469)
+position = Vector2(1346, 136)
