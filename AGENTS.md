@@ -44,7 +44,7 @@ Input actions are defined in `project.godot`:
 - `project.godot` is edited by the Godot editor. Avoid hand-editing it except for small, well-understood keys (input actions, autoloads, display settings), and keep its INI format intact.
 - `config/name` is `"Tank You"`. The base viewport is 1500×800.
 - The renderer is Forward Plus. The 3D physics engine is set to Jolt, which does not matter for 2D; 2D physics uses Godot's built-in engine.
-- Stretch mode is `canvas_items` with `expand` aspect, so UI and the game world scale with the window.
+- Stretch mode is `canvas_items` with `expand` aspect, so UI and the game world scale with the window. On startup, `scene_handler.gd` multiplies the window size by `DisplayServer.screen_get_scale()`, so on HiDPI screens (Retina) the window keeps its intended size instead of opening at half size.
 - `.godot/` (editor cache and import data) is ignored by Git. `*.import` files next to assets (such as `icon.svg.import`) are tracked and must be committed together with their asset.
 - Line endings are normalized to LF (`.gitattributes`); files are UTF-8 (`.editorconfig`).
 

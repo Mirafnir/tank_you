@@ -6,7 +6,20 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	scale_window_to_screen()
 	load_main_menu("game_start")
+
+
+# Godot sizes the window in physical pixels, so on HiDPI screens (e.g. Retina,
+# scale 2) the base viewport size would appear shrunk. Enlarge the window by the
+# screen's scale factor so it keeps its intended on-screen size.
+func scale_window_to_screen() -> void:
+	var window := get_window()
+	var base_size := Vector2(
+		ProjectSettings.get_setting("display/window/size/viewport_width"),
+		ProjectSettings.get_setting("display/window/size/viewport_height"))
+	window.size = Vector2i(base_size * DisplayServer.screen_get_scale())
+	window.move_to_center()
 
 
 func load_main_menu(origin: String) -> void:
