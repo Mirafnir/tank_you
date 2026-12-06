@@ -1,7 +1,7 @@
 extends Node2D
 
 
-@export var damage: int = 20
+@export var damage: int = 60
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
