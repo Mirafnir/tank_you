@@ -17,9 +17,5 @@ func display_end_game_screen(loser_id: int) -> void:
 	await get_tree().create_timer(0.4).timeout
 	$Map/Player1.set_process_mode(PROCESS_MODE_DISABLED)
 	$Map/Player2.set_process_mode(PROCESS_MODE_DISABLED)
-<<<<<<< HEAD
-	goto_main_menu.emit("end_game_screen")
 	$Sounds/battle_theme.stop()
-=======
 	game_over.emit(loser_id)
->>>>>>> 9a0716e8f9ec99bae5617f52486ac0bad456ab07

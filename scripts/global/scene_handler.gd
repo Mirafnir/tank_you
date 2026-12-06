@@ -44,12 +44,7 @@ func new_game(origin: String) -> void:
 		get_node("MainMenu").queue_free()
 	var game_scene: Node2D = game_scene_packed.instantiate()
 	add_child(game_scene)
-<<<<<<< HEAD
-	game_scene.goto_main_menu.connect(load_main_menu)
-	$main_menu_theme.stop()
-=======
 	game_scene.game_over.connect(load_game_over)
->>>>>>> 9a0716e8f9ec99bae5617f52486ac0bad456ab07
 
 
 func settings_open(_origin: String) -> void:
