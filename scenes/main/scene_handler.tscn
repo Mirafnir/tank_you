@@ -3,13 +3,10 @@
 [ext_resource type="Script" uid="uid://co0ol83n0h56h" path="res://scripts/global/scene_handler.gd" id="1_4bqbg"]
 [ext_resource type="PackedScene" uid="uid://6tpgc6v3ql7" path="res://scenes/main/main_menu.tscn" id="2_wtu2y"]
 [ext_resource type="PackedScene" uid="uid://du6wmesfm17w6" path="res://scenes/main/game_scene.tscn" id="3_0wxda"]
-[ext_resource type="AudioStream" uid="uid://c88rhj8p4fdn0" path="res://assets/audio/music/main_menu_theme.mp3" id="4_52vtj"]
+[ext_resource type="PackedScene" uid="uid://dr2cfukcre8ac" path="res://scenes/main/game_over.tscn" id="4_52vtj"]
 
 [node name="SceneHandler" type="Node" unique_id=1043976644]
 script = ExtResource("1_4bqbg")
 main_menu_packed = ExtResource("2_wtu2y")
 game_scene_packed = ExtResource("3_0wxda")
-
-[node name="main_menu_theme" type="AudioStreamPlayer2D" parent="." unique_id=549286176]
-stream = ExtResource("4_52vtj")
-parameters/looping = true
+game_over_scene_packed = ExtResource("4_52vtj")

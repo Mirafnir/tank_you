@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 var player_id: int
-@export var speed: int = 400
+@export var speed: int = 100
 @export var turret_speed: float = 0.05
 @export var attack_damage: int = 60
 @export var hitpoints: int = 250
