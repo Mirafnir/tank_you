@@ -9,7 +9,6 @@ func _ready() -> void:
 	$Map/Player1/Turret.flip_h = true
 	$Map/Player1.game_over.connect(display_end_game_screen)
 	$Map/Player2.game_over.connect(display_end_game_screen)
-	$Sounds/battle_theme.play()
 
 
 func display_end_game_screen(loser_id: int) -> void:
@@ -17,5 +16,4 @@ func display_end_game_screen(loser_id: int) -> void:
 	await get_tree().create_timer(0.4).timeout
 	$Map/Player1.set_process_mode(PROCESS_MODE_DISABLED)
 	$Map/Player2.set_process_mode(PROCESS_MODE_DISABLED)
-	$Sounds/battle_theme.stop()
 	game_over.emit(loser_id)

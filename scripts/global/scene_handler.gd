@@ -32,12 +32,15 @@ func load_main_menu(origin: String) -> void:
 	main_menu.exit_pressed.connect(exit_game)
 	add_child(main_menu)
 	$main_menu_theme.play()
+	$battle_theme.stop()
 
 func load_game_over(loser: int) -> void:
 	get_node("GameScene").queue_free()
 	var game_over: Control = game_over_scene_packed.instantiate()
 	add_child(game_over)
 	game_over.main_menu.connect(load_main_menu)
+	$victory_theme.play()
+	$battle_theme.stop()
 
 func new_game(origin: String) -> void:
 	if origin == "main_menu":
@@ -45,6 +48,8 @@ func new_game(origin: String) -> void:
 	var game_scene: Node2D = game_scene_packed.instantiate()
 	add_child(game_scene)
 	game_scene.game_over.connect(load_game_over)
+	$main_menu_theme.stop()
+	$battle_theme.play()
 
 
 func settings_open(_origin: String) -> void:

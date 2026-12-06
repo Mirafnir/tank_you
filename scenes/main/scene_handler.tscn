@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://du6wmesfm17w6" path="res://scenes/main/game_scene.tscn" id="3_0wxda"]
 [ext_resource type="PackedScene" uid="uid://dr2cfukcre8ac" path="res://scenes/main/game_over.tscn" id="4_52vtj"]
 [ext_resource type="AudioStream" uid="uid://c88rhj8p4fdn0" path="res://assets/audio/music/main_menu_theme.mp3" id="5_76m4p"]
+[ext_resource type="AudioStream" uid="uid://b6xmiwyphq010" path="res://assets/audio/music/victory_theme.mp3" id="6_qctus"]
+[ext_resource type="AudioStream" uid="uid://sm6yu0d8cyhq" path="res://assets/audio/music/battle_theme.mp3" id="7_olprs"]
 
 [node name="SceneHandler" type="Node" unique_id=1043976644]
 script = ExtResource("1_4bqbg")
@@ -14,3 +16,11 @@ game_over_scene_packed = ExtResource("4_52vtj")
 
 [node name="main_menu_theme" type="AudioStreamPlayer2D" parent="." unique_id=479542186]
 stream = ExtResource("5_76m4p")
+parameters/looping = true
+
+[node name="victory_theme" type="AudioStreamPlayer2D" parent="." unique_id=782378733]
+stream = ExtResource("6_qctus")
+
+[node name="battle_theme" type="AudioStreamPlayer2D" parent="." unique_id=1444867756]
+stream = ExtResource("7_olprs")
+parameters/looping = true
