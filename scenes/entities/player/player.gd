@@ -176,8 +176,10 @@ func spawnBullet(place: String = "") -> void:
 	owner.add_child(bullet)
 	var pos = position + $Turret.position
 	var offset = 80
-	var angle = $Turret.rotation
-	var direction = Vector2(cos(angle), sin(angle))
+	# The unflipped turret sprite points left; game_scene.gd flips Player1's
+	# turret so it points right.
+	var barrel = Vector2.RIGHT if $Turret.flip_h else Vector2.LEFT
+	var direction = barrel.rotated($Turret.rotation)
 	pos = pos + direction * offset
 	print(direction)
 	print(shooting_force)
