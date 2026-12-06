@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dr2cfukcre8ac"]
+
+[ext_resource type="Script" uid="uid://hm5q5jkb31hr" path="res://scenes/main/game_over.gd" id="1_sqi03"]
+[ext_resource type="Texture2D" uid="uid://d0obd8impum6k" path="res://assets/sprites/backgrounds/title_screen.png" id="1_wgtjm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0ds1v"]
+font_size = 64
+outline_size = 11
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ctwub"]
+font_size = 64
+outline_size = 11
+outline_color = Color(0, 0, 0, 1)
+
+[node name="GameOver" type="Control" unique_id=1378389762]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sqi03")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=1791887286]
+scale = Vector2(0.87769365, 0.8842795)
+texture = ExtResource("1_wgtjm")
+centered = false
+
+[node name="Label" type="Label" parent="." unique_id=2032218932]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_right = 190.0
+offset_bottom = 94.0
+grow_horizontal = 2
+text = "Game Over!"
+label_settings = SubResource("LabelSettings_0ds1v")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1092110724]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -75.0
+offset_right = 180.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="TextureButton" unique_id=176637434]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -11.5
+offset_right = 44.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Main Menu"
+label_settings = SubResource("LabelSettings_ctwub")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
