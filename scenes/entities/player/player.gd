@@ -48,7 +48,9 @@ func _physics_process(delta):
 	shoot_loop(delta)
 
 func movement_loop(delta: float) -> void:
-	velocity.x = speed * (int(Input.is_action_pressed("p" + str(player_id) + "_move_right")) - int(Input.is_action_pressed("p" + str(player_id) + "_move_left")))
+	var press_right = Input.is_action_pressed("p" + str(player_id) + "_move_right")
+	var press_left = Input.is_action_pressed("p" + str(player_id) + "_move_left")
+	velocity.x = speed * (int(press_right) - int(press_left))
 	turret_rotation = turret_speed * (int(Input.is_action_pressed("p" + str(player_id) + "_aim_right")) - int(Input.is_action_pressed("p" + str(player_id) + "_aim_left")))
 
 	aim_angle += turret_rotation
@@ -57,6 +59,15 @@ func movement_loop(delta: float) -> void:
 		$Body.flip_h = true
 	elif velocity.x < 0:
 		$Body.flip_h = false
+		
+	var any_pressed = press_left or press_right
+	var any_playing = $Sounds/driving.playing or $Sounds/standby.playing
+	if any_pressed:
+		$Sounds/standby.stop()
+		if (not $Sounds/driving.playing):
+			$Sounds/driving.play()
+	elif not any_playing:
+		$Sounds/standby.play()
 
 
 	# move_and_slide() clears the vertical velocity while the tank is on the
@@ -121,8 +132,9 @@ func spawnBullet(place: String = "") -> void:
 	if place != "face":
 		bullet.apply_central_impulse(direction * shooting_force)
 	else:
-		bullet.position = position
-
+		bullet.position = position	
+	$Sounds/shot.play()
+			
 func take_dmg(dmg: int):
 	hitpoints -= dmg
 	$HealthBar.set_value(hitpoints)

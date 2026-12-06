@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cdieo5sho4dm" path="res://assets/sprites/backgrounds/landscape.png" id="2_landscape"]
 [ext_resource type="PackedScene" uid="uid://drtqcqdngb130" path="res://scenes/main/terrain.tscn" id="2_ry644"]
 [ext_resource type="PackedScene" uid="uid://bfp4w3fybi0s7" path="res://scenes/entities/player/player.tscn" id="3_ce1uw"]
+[ext_resource type="AudioStream" uid="uid://c88rhj8p4fdn0" path="res://assets/audio/music/main_menu_theme.mp3" id="6_xltkm"]
 
 [node name="Map" type="Node2D" unique_id=108923987]
 script = ExtResource("1_1gdup")
@@ -35,6 +36,14 @@ position_smoothing_enabled = true
 
 [node name="Player1" parent="." unique_id=1184032579 instance=ExtResource("3_ce1uw")]
 position = Vector2(86, 131)
+collision_mask = 7
 
 [node name="Player2" parent="." unique_id=2112292825 instance=ExtResource("3_ce1uw")]
 position = Vector2(1346, 136)
+collision_mask = 7
+
+[node name="Sounds" type="Node" parent="." unique_id=1436649425]
+
+[node name="battle_theme" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1329652199]
+stream = ExtResource("6_xltkm")
+parameters/looping = true

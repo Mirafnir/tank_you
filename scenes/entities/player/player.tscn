@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://rfvj488fs2v0" path="res://assets/sprites/player/Panzer_nur_Turm_01_75x75.png" id="1_635qg"]
 [ext_resource type="Texture2D" uid="uid://csncxn4073251" path="res://assets/sprites/player/Panzer_ohne_Turm_01_75x75.png" id="2_58kc7"]
 [ext_resource type="Texture2D" uid="uid://bvy22qmdv1t5o" path="res://assets/ui/elements/health_bar.png" id="4_nh4ur"]
+[ext_resource type="AudioStream" uid="uid://b3q01yawsrd2" path="res://assets/audio/sfx/driving.mp3" id="5_8akj5"]
+[ext_resource type="AudioStream" uid="uid://demmmnjwoelsp" path="res://assets/audio/sfx/standby.mp3" id="6_bj7e2"]
+[ext_resource type="AudioStream" uid="uid://chgsvo0ynkc5y" path="res://assets/audio/sfx/shot.mp3" id="7_bj7e2"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1184032579]
 collision_layer = 2
@@ -54,3 +57,14 @@ collision_mask = 8
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HurtBox" unique_id=1781213590]
 polygon = PackedVector2Array(-9, -22, -11, -10, -33, 1, -35, 19, -29, 22, 32, 23, 37, 18, 36, 7, 14, -9, 11, -22)
+
+[node name="Sounds" type="Node" parent="." unique_id=766966801]
+
+[node name="driving" type="AudioStreamPlayer2D" parent="Sounds" unique_id=25308175]
+stream = ExtResource("5_8akj5")
+
+[node name="standby" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1316754838]
+stream = ExtResource("6_bj7e2")
+
+[node name="shot" type="AudioStreamPlayer2D" parent="Sounds" unique_id=639814487]
+stream = ExtResource("7_bj7e2")

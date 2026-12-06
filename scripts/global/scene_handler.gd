@@ -18,6 +18,7 @@ func load_main_menu(origin: String) -> void:
 	#main_menu.about_pressed.connect(about_open)
 	main_menu.exit_pressed.connect(exit_game)
 	add_child(main_menu)
+	$main_menu_theme.play()
 
 func new_game(origin: String) -> void:
 	if origin == "main_menu":
@@ -28,6 +29,7 @@ func new_game(origin: String) -> void:
 	var game_scene: Node2D = game_scene_packed.instantiate()
 	add_child(game_scene)
 	game_scene.goto_main_menu.connect(load_main_menu)
+	$main_menu_theme.stop()
 
 
 func settings_open(_origin: String) -> void:

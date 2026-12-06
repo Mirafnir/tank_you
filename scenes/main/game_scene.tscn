@@ -2,8 +2,16 @@
 
 [ext_resource type="Script" uid="uid://pacxou58yrva" path="res://scenes/main/game_scene.gd" id="1_rfwcf"]
 [ext_resource type="PackedScene" uid="uid://dfgy1050vb8ga" path="res://scenes/maps/map.tscn" id="1_sdya7"]
+[ext_resource type="AudioStream" uid="uid://sm6yu0d8cyhq" path="res://assets/audio/music/battle_theme.mp3" id="3_5odut"]
 
 [node name="GameScene" type="Node2D" unique_id=553834779]
 script = ExtResource("1_rfwcf")
 
 [node name="Map" parent="." unique_id=108923987 instance=ExtResource("1_sdya7")]
+
+[node name="Sounds" type="Node" parent="." unique_id=582099827]
+
+[node name="battle_theme" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1458962542]
+stream = ExtResource("3_5odut")
+volume_db = -5.0
+parameters/looping = true

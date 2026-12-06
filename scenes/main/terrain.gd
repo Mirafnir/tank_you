@@ -67,5 +67,4 @@ func getRandomDataSection() -> Array:
 	var remainder = fullSize - min
 	var partialSize = min + randi() % remainder
 	var offset = randi() % (fullSize - partialSize)
-	print(fullSize, " ", offset, " ", partialSize)
 	return full.slice(offset, offset + partialSize)
