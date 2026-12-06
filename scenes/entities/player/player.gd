@@ -110,10 +110,7 @@ func spawnBullet(place: String = "") -> void:
 	var pos = position + $Turret.position
 	var offset = 80
 	var angle = $Turret.rotation
-	var flip = 1
-	if ($Body.flip_h):
-		flip = -1
-	var direction = Vector2(-cos(angle)*flip, -sin(angle)*flip)
+	var direction = Vector2(cos(angle), sin(angle))
 	pos = pos + direction * offset
 	print(direction)
 	print(shooting_force)
