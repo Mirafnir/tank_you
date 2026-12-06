@@ -14,16 +14,10 @@ size = Vector2(1976, 450.5)
 [node name="Terrain" type="Node2D" unique_id=433498437]
 script = ExtResource("1_ps1lv")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1077573037]
-color = Color(0.26122543, 0.2612251, 0.26389873, 1)
-polygon = PackedVector2Array(0, 500, 1500, 500, 1500, 800, 0, 800)
-uv = PackedVector2Array(0, 500, 1500, 500, 1500, 800, 0, 800)
+[node name="Chunks" type="Node2D" parent="." unique_id=1077573037]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1649474515]
 collision_mask = 6
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=202417373]
-polygon = PackedVector2Array(0, 0, 1, 1, -1, -1, 1, -1)
 
 [node name="WallLeft" type="StaticBody2D" parent="." unique_id=383139652]
 collision_mask = 2
